@@ -91,6 +91,11 @@ export interface ImageConfig {
   };
 }
 
+// OpenAI retires the GPT-4o and GPT-4.1 families on 14 Jan 2027. A .env copied from the
+// old example may still name one, so those fall back to the current default too.
+const openaiVisionModel = (model?: string): string =>
+  !model || /^gpt-4(o|\.1)/.test(model) ? 'gpt-6-luna' : model;
+
 /**
  * Default configuration
  */
@@ -103,7 +108,7 @@ export const defaultImageConfig: ImageConfig = {
         anthropic: process.env.ANTHROPIC_API_KEY
       },
       models: {
-        openai: process.env.VISION_MODEL_OPENAI || 'gpt-4o',
+        openai: openaiVisionModel(process.env.VISION_MODEL_OPENAI),
         anthropic: process.env.VISION_MODEL_ANTHROPIC || 'claude-3-opus-20240229'
       }
     },

@@ -265,7 +265,10 @@ export class ImageAnalysisService {
           'Authorization': `Bearer ${apiKey}`
         },
         body: JSON.stringify({
-          model: this.config.providers.vision.models.openai || 'gpt-4o-mini',
+          model: this.config.providers.vision.models.openai || 'gpt-6-luna',
+          // GPT-6 models reason by default, which rejects `temperature` and spends the
+          // 500-token cap on reasoning. Luna accepts 'none'; a model that doesn't will 400.
+          reasoning_effort: 'none',
           messages: [
             {
               role: 'user',
